@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo" class="logo">
+    </div>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>单词搜索游戏</title>
+    <link rel="stylesheet" href="styles.css">
+    <div class="theme-switch-wrapper">
+        <select id="theme-select" class="theme-select">
+            <option value="light">浅色主题</option>
+            <option value="dark">深色主题</option>
+            <option value="blue">蓝色主题</option>
+            <option value="purple">紫色主题</option>
+            <option value="green">绿色主题</option>
+            <option value="orange">橙色主题</option>
+            <option value="pink">粉色主题</option>
+        </select>
+    </div>
+</head>
+<body>
+    <div id="wordbank-section" class="section">
+        <h1>单词库管理</h1>
+        <div class="form-group">
+            <select id="wordbank-select" class="wordbank-select">
+                <option value="default">默认单词库</option>
+            </select>
+            <div class="button-group">
+                <button type="button" id="new-wordbank-button" class="secondary">新建</button>
+                <button type="button" id="rename-wordbank-button" class="secondary">修改名称</button>
+                <button type="button" id="delete-wordbank-button" class="secondary">删除</button>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="wordbank-words">单词列表</label>
+            <textarea id="wordbank-words" name="wordbank-words" rows="8"></textarea>
+        </div>
+        <div class="button-group">
+            <button type="button" id="save-wordbank-button" class="primary">保存单词库</button>
+            <button type="button" id="back-to-creator-button" class="secondary">返回游戏创建器</button>
+        </div>
+    </div>
+
+    <div id="creator-section" class="section active">
+        <h1>创建单词搜索游戏<br>Design Your Word Search</h1>
+        <form id="puzzle-form">
+            <div class="form-group">
+                <label for="title">标题 <span class="required">*</span></label>
+                <input type="text" id="title" name="title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="directions">学生说明</label>
+                <textarea id="directions" name="directions" rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="wordbank-select-game">选择单词库</label>
+                <select id="wordbank-select-game" class="wordbank-select">
+                    <option value="default">默认单词库</option>
+                </select>
+                <button type="button" id="manage-wordbank-button" class="secondary">管理单词库</button>
+            </div>
+
+            <div class="form-group">
+                <label for="word-list">单词列表</label>
+                <textarea id="word-list" name="word-list" rows="8"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="width">宽度</label>
+                <input type="number" id="width" name="width" value="4" min="4">
+                <small>拼图应该包含的最小字母数。</small>
+            </div>
+
+            <div class="form-group">
+                <label for="height">高度 <span class="required">*</span></label>
+                <input type="number" id="height" name="height" value="4" min="4">
+                <small>拼图应该包含的最小字母数。</small>
+            </div>
+
+            <div class="form-group">
+                <h3>单词方向</h3>
+                <div class="orientation-options">
+                    <label>
+                        <input type="checkbox" name="orientation" value="horizontal" checked>
+                        水平
+                    </label>
+                    <label>
+                        <input type="checkbox" name="orientation" value="horizontal-back">
+                        水平（反向）
+                    </label>
+                    <label>
+                        <input type="checkbox" name="orientation" value="vertical" checked>
+                        垂直
+                    </label>
+                    <label>
+                        <input type="checkbox" name="orientation" value="vertical-up">
+                        垂直（向上）
+                    </label>
+                    <label>
+
+                </div>
+            </div>
+
+
+            <div class="button-group">
+                <button type="button" id="preview-button" class="primary">开始游戏</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="game-section" class="section">
+        <div class="button-group" style="margin-bottom: 1rem;">
+            <button type="button" id="home-button" class="secondary" style="margin-right: auto;">返回首页</button>
+        </div>
+        <div class="game-container">
+            <div class="puzzle-grid" id="puzzle-grid"></div>
+            <div class="word-bank">
+                <h2>单词列表</h2>
+                <div id="word-list-display" class="word-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
